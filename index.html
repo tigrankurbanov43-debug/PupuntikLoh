@@ -1,27 +1,133 @@
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
+* { box-sizing: border-box; }
+
 body {
   background: #171717;
   height: 100vh;
   margin: 0;
+  font-family: Arial;
+  color: white;
+  overflow: hidden;
+}
+
+.content {
+  height: calc(100vh - 85px);
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 800px;
 }
+
 h1 {
   color: white;
-  font-family: Arial;
   animation: spin 3s linear infinite;
+  transform-style: preserve-3d;
 }
+
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+.nav {
+  position: absolute;
+  bottom: 15px;
+  left: 12px;
+  right: 12px;
+  height: 65px;
+  background: #252525;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.nav button {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 15px;
+  padding: 15px;
+}
+
+.nav button.active { color: white; }
+
+.page {
+  display: none;
+  padding: 25px;
+}
+
+.page.active { display: block; }
+
+#channels {
+  padding-top: 30px;
+}
+
+.channel {
+  display: block;
+  background: #252525;
+  color: white;
+  text-decoration: none;
+  padding: 18px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.channel:active {
+  background: #353535;
 }
 </style>
 </head>
+
 <body>
-<h1>pupuntik loh</h1>
+
+<div class="content" id="home">
+  <h1>pupuntik loh</h1>
+</div>
+
+<div class="page" id="channels">
+  <h2>Каналы</h2>
+
+  <a class="channel" href="https://t.me/PiroshonokOleshonok">
+    PiroshonokOleshonok
+  </a>
+
+  <a class="channel" href="https://t.me/PupuntikPekomama">
+    PupuntikPekomama
+  </a>
+
+  <a class="channel" href="https://t.me/PupuntikWaraninja">
+    PupuntikWaraninja
+  </a>
+</div>
+
+<div class="nav">
+  <button class="active" onclick="openPage('home', this)">Главная</button>
+  <button onclick="openPage('channels', this)">Каналы</button>
+</div>
+
+<script>
+function openPage(page, button) {
+  document.getElementById('home').style.display =
+    page === 'home' ? 'flex' : 'none';
+
+  document.getElementById('channels').classList.toggle(
+    'active', page === 'channels'
+  );
+
+  document.querySelectorAll('.nav button').forEach(b =>
+    b.classList.remove('active')
+  );
+
+  button.classList.add('active');
+}
+</script>
+
 </body>
 </html>
