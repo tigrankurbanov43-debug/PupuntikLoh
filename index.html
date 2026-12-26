@@ -8,25 +8,28 @@
 
 body {
   background: #171717;
-  height: 100vh;
+  min-height: 100vh;
   margin: 0;
   font-family: Arial;
   color: white;
-  overflow: hidden;
 }
 
 .content {
   height: calc(100vh - 85px);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   perspective: 800px;
+  padding: 20px;
 }
 
 h1 {
   color: white;
   animation: spin 3s linear infinite;
   transform-style: preserve-3d;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 @keyframes spin {
@@ -34,8 +37,51 @@ h1 {
   to { transform: rotateY(360deg); }
 }
 
+.example {
+  color: #888;
+  margin-top: 5px;
+}
+
+input {
+  width: 90%;
+  max-width: 320px;
+  padding: 14px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 10px;
+  background: #292929;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+.page {
+  display: none;
+  padding: 25px;
+  height: calc(100vh - 85px);
+  overflow-y: auto;
+}
+
+.page.active { display: block; }
+
+.channel, .rating-item {
+  display: block;
+  background: #252525;
+  color: white;
+  text-decoration: none;
+  padding: 18px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.rating-item {
+  display: flex;
+  justify-content: space-between;
+}
+
 .nav {
-  position: absolute;
+  position: fixed;
   bottom: 15px;
   left: 12px;
   right: 12px;
@@ -51,44 +97,25 @@ h1 {
   background: none;
   border: none;
   color: #999;
-  font-size: 15px;
-  padding: 15px;
+  font-size: 14px;
+  padding: 12px;
 }
 
 .nav button.active { color: white; }
-
-.page {
-  display: none;
-  padding: 25px;
-}
-
-.page.active { display: block; }
-
-#channels {
-  padding-top: 30px;
-}
-
-.channel {
-  display: block;
-  background: #252525;
-  color: white;
-  text-decoration: none;
-  padding: 18px;
-  margin-bottom: 12px;
-  border-radius: 12px;
-  font-size: 16px;
-}
-
-.channel:active {
-  background: #353535;
-}
 </style>
 </head>
 
 <body>
 
 <div class="content" id="home">
-  <h1>pupuntik loh</h1>
+  <h1 id="heading">pupuntik loh</h1>
+  <div class="example">Пример: pupuntik loh</div>
+  <input
+    type="text"
+    placeholder="Напиши свою надпись..."
+    oninput="changeText(this.value)"
+    maxlength="40"
+  >
 </div>
 
 <div class="page" id="channels">
@@ -107,18 +134,42 @@ h1 {
   </a>
 </div>
 
+<div class="page" id="rating">
+  <h2>Рейтинг</h2>
+
+  <div class="rating-item">
+    <span>1. сотс</span>
+    <b>10000</b>
+  </div>
+
+  <div class="rating-item">
+    <span>2. пупун</span>
+    <b>0</b>
+  </div>
+</div>
+
 <div class="nav">
   <button class="active" onclick="openPage('home', this)">Главная</button>
   <button onclick="openPage('channels', this)">Каналы</button>
+  <button onclick="openPage('rating', this)">Рейтинг</button>
 </div>
 
 <script>
+function changeText(value) {
+  document.getElementById('heading').textContent =
+    value || 'pupuntik loh';
+}
+
 function openPage(page, button) {
   document.getElementById('home').style.display =
     page === 'home' ? 'flex' : 'none';
 
   document.getElementById('channels').classList.toggle(
     'active', page === 'channels'
+  );
+
+  document.getElementById('rating').classList.toggle(
+    'active', page === 'rating'
   );
 
   document.querySelectorAll('.nav button').forEach(b =>
