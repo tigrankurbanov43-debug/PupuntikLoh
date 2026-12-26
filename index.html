@@ -1,183 +1,777 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Pupuntik</title>
+
 <style>
 * { box-sizing: border-box; }
 
 body {
-  background: #171717;
-  min-height: 100vh;
   margin: 0;
-  font-family: Arial;
+  background: #171717;
   color: white;
+  font-family: Arial, sans-serif;
 }
 
-.content {
-  height: calc(100vh - 85px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  perspective: 800px;
-  padding: 20px;
-}
-
-h1 {
-  color: white;
-  animation: spin 3s linear infinite;
-  transform-style: preserve-3d;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-@keyframes spin {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(360deg); }
-}
-
-.example {
-  color: #888;
-  margin-top: 5px;
-}
-
-input {
-  width: 90%;
-  max-width: 320px;
-  padding: 14px;
-  margin-top: 25px;
-  border: none;
-  border-radius: 10px;
-  background: #292929;
-  color: white;
-  font-size: 16px;
-  outline: none;
-}
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
 
 .page {
   display: none;
-  padding: 25px;
-  height: calc(100vh - 85px);
-  overflow-y: auto;
+  min-height: 100vh;
+  padding: 20px 16px 105px;
 }
 
 .page.active { display: block; }
 
-.channel, .rating-item {
-  display: block;
+h2 { margin-top: 5px; }
+
+.card {
   background: #252525;
-  color: white;
-  text-decoration: none;
-  padding: 18px;
-  margin-bottom: 12px;
-  border-radius: 12px;
-  font-size: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 14px;
 }
 
-.rating-item {
-  display: flex;
-  justify-content: space-between;
+.action {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 17px;
+  background: #383838;
+  color: white;
 }
+
+.action.primary { background: #6555d9; }
+
+input, textarea {
+  background: #292929;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 12px;
+  width: 100%;
+  outline: none;
+}
+
+textarea { resize: vertical; }
+
+/* Нижнее меню */
 
 .nav {
   position: fixed;
-  bottom: 15px;
-  left: 12px;
-  right: 12px;
-  height: 65px;
+  bottom: 12px;
+  left: 10px;
+  right: 10px;
+  height: 68px;
   background: #252525;
-  border-radius: 16px;
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: space-around;
+  z-index: 10;
 }
 
 .nav button {
+  border: 0;
   background: none;
-  border: none;
   color: #999;
-  font-size: 14px;
-  padding: 12px;
+  font-size: 11px;
+  padding: 8px 5px;
 }
 
 .nav button.active { color: white; }
+
+/* Главная */
+
+.home-content {
+  min-height: calc(100vh - 125px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.home-content h1 {
+  animation: spin 4s linear infinite;
+  overflow-wrap: anywhere;
+}
+
+@keyframes spin {
+  to { transform: rotateY(360deg); }
+}
+
+.big-button {
+  width: 210px;
+  padding: 19px;
+  border-radius: 16px;
+  background: #292929;
+  border: 1px solid #444;
+  color: white;
+  font-size: 18px;
+  margin-top: 25px;
+}
+
+/* Надписи */
+
+#textPreview {
+  text-align: center;
+  font-size: 28px;
+  margin: 35px 0;
+  overflow-wrap: anywhere;
+}
+
+/* Профиль */
+
+.profile-banner {
+  height: 150px;
+  background: linear-gradient(135deg, #5143a3, #242424);
+  background-size: cover;
+  background-position: center;
+  border-radius: 17px;
+  position: relative;
+}
+
+.profile-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: -42px;
+  padding-left: 15px;
+  position: relative;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 4px solid #171717;
+  background: #444;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 35px;
+  overflow-wrap: anywhere;
+}
+
+.edit-button {
+  margin-left: auto;
+  align-self: flex-start;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  border: 0;
+  color: white;
+  background: #393939;
+  font-size: 21px;
+}
+
+.profile-description {
+  color: #bbb;
+  margin-top: 17px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.profile-edit {
+  display: none;
+  margin-top: 20px;
+}
+
+.profile-edit.open { display: block; }
+
+/* Каналы и рейтинг */
+
+.channel, .rating-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #252525;
+  color: white;
+  text-decoration: none;
+  padding: 17px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+
+.rating-item b { color: #b6aaff; }
+
+/* Рисование */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin: 14px 0;
+}
+
+.color {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #777;
+  padding: 0;
+}
+
+#drawingArea {
+  background: #333;
+  border-radius: 12px;
+  padding: 8px;
+  overflow: auto;
+  text-align: center;
+  min-height: 150px;
+}
+
+#paintCanvas {
+  display: none;
+  background: white;
+  touch-action: none;
+  max-width: 100%;
+  height: auto;
+  border-radius: 3px;
+  cursor: crosshair;
+}
+
+.control-label {
+  color: #bbb;
+  font-size: 13px;
+  display: block;
+  margin: 12px 0 5px;
+}
+
+input[type="range"] {
+  padding: 0;
+  accent-color: #8b7aff;
+}
+
+input[type="color"] {
+  width: 45px;
+  height: 40px;
+  padding: 3px;
+}
+
+.canvas-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #252525;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.canvas-card button {
+  background: #393939;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px;
+}
+
+.drawing-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.drawing-actions button { min-width: 190px; }
+
+.hidden { display: none !important; }
+
+.small-note {
+  color: #999;
+  font-size: 12px;
+}
 </style>
 </head>
 
 <body>
 
-<div class="content" id="home">
-  <h1 id="heading">pupuntik loh</h1>
-  <div class="example">Пример: pupuntik loh</div>
-  <input
-    type="text"
-    placeholder="Напиши свою надпись..."
-    oninput="changeText(this.value)"
-    maxlength="40"
-  >
-</div>
+<!-- ГЛАВНАЯ -->
+<section class="page active" id="home">
+  <div class="home-content">
+    <h1>pupuntik loh</h1>
+    <div style="color:#888">Пример старой надписи</div>
+    <button class="big-button" onclick="openPage('texts')">
+      Надписи
+    </button>
+  </div>
+</section>
 
-<div class="page" id="channels">
+<!-- НАДПИСИ -->
+<section class="page" id="texts">
+  <h2>Мои надписи</h2>
+  <div class="card">
+    <div class="small-note">Пример: pupuntik loh</div>
+    <div id="textPreview">pupuntik loh</div>
+    <input id="textInput" maxlength="100"
+      placeholder="Напиши свою надпись..."
+      oninput="updateText()">
+  </div>
+  <button class="action" onclick="openPage('home')">Назад</button>
+</section>
+
+<!-- ПРОФИЛЬ -->
+<section class="page" id="profile">
+  <h2>Профиль</h2>
+
+  <div class="card">
+    <div class="profile-banner" id="banner"></div>
+
+    <div class="profile-top">
+      <img class="avatar" id="avatar" alt="Аватар">
+      <div class="profile-name" id="profileName">Пупун</div>
+      <button class="edit-button" onclick="toggleEdit()">✎</button>
+    </div>
+
+    <div class="profile-description" id="profileDescription">
+      Пока нет описания
+    </div>
+
+    <div class="profile-edit" id="profileEdit">
+      <label class="control-label">Ник</label>
+      <input id="nickInput" maxlength="30" placeholder="Твой ник">
+
+      <label class="control-label">Описание</label>
+      <textarea id="descriptionInput" maxlength="250"
+        placeholder="Расскажи о себе..."></textarea>
+
+      <label class="control-label">Аватарка</label>
+      <button class="action" onclick="document.getElementById('avatarFile').click()">
+        Выбрать аватарку
+      </button>
+      <input class="hidden" type="file" id="avatarFile" accept="image/*">
+
+      <label class="control-label">Банер профиля</label>
+      <button class="action" onclick="document.getElementById('bannerFile').click()">
+        Выбрать банер
+      </button>
+      <input class="hidden" type="file" id="bannerFile" accept="image/*">
+
+      <br><br>
+      <button class="action primary" onclick="saveProfile()">Сохранить</button>
+    </div>
+  </div>
+</section>
+
+<!-- КАНАЛЫ -->
+<section class="page" id="channels">
   <h2>Каналы</h2>
+  <a class="channel" href="https://t.me/PiroshonokOleshonok">PiroshonokOleshonok ↗</a>
+  <a class="channel" href="https://t.me/PupuntikPekomama">PupuntikPekomama ↗</a>
+  <a class="channel" href="https://t.me/PupuntikWaraninja">PupuntikWaraninja ↗</a>
+</section>
 
-  <a class="channel" href="https://t.me/PiroshonokOleshonok">
-    PiroshonokOleshonok
-  </a>
-
-  <a class="channel" href="https://t.me/PupuntikPekomama">
-    PupuntikPekomama
-  </a>
-
-  <a class="channel" href="https://t.me/PupuntikWaraninja">
-    PupuntikWaraninja
-  </a>
-</div>
-
-<div class="page" id="rating">
+<!-- РЕЙТИНГ -->
+<section class="page" id="rating">
   <h2>Рейтинг</h2>
+  <div class="rating-item"><span>1. сотс</span><b>10000</b></div>
+  <div class="rating-item"><span>2. пупун</span><b>0</b></div>
+</section>
 
-  <div class="rating-item">
-    <span>1. сотс</span>
-    <b>10000</b>
+<!-- РИСОВАНИЕ -->
+<section class="page" id="drawing">
+  <div id="canvasList">
+    <h2>Мои холсты</h2>
+    <button class="action primary" onclick="showCreate()">＋ Создать холст</button>
+    <p class="small-note">Здесь будут храниться твои рисунки.</p>
+    <div id="canvasItems"></div>
   </div>
 
-  <div class="rating-item">
-    <span>2. пупун</span>
-    <b>0</b>
-  </div>
-</div>
+  <div id="createPanel" class="hidden">
+    <h2>Новый холст</h2>
+    <div class="card">
+      <label class="control-label">Название</label>
+      <input id="newCanvasName" placeholder="Мой рисунок">
 
+      <label class="control-label">Ширина (пиксели)</label>
+      <input id="newCanvasWidth" type="number" value="800" min="100" max="2000">
+
+      <label class="control-label">Высота (пиксели)</label>
+      <input id="newCanvasHeight" type="number" value="800" min="100" max="2000">
+
+      <br><br>
+      <button class="action primary" onclick="createCanvas()">Создать</button>
+      <button class="action" onclick="showList()">Назад</button>
+    </div>
+  </div>
+
+  <div id="editor" class="hidden">
+    <h2 id="editorTitle">Рисование</h2>
+
+    <div class="toolbar">
+      <button class="color" style="background:black" onclick="setColor('#000000')"></button>
+      <button class="color" style="background:white" onclick="setColor('#ffffff')"></button>
+      <button class="color" style="background:red" onclick="setColor('#ff0000')"></button>
+      <button class="color" style="background:blue" onclick="setColor('#0000ff')"></button>
+      <button class="color" style="background:green" onclick="setColor('#00aa44')"></button>
+      <button class="color" style="background:yellow" onclick="setColor('#ffff00')"></button>
+      <button class="color" style="background:purple" onclick="setColor('#9900cc')"></button>
+      <input type="color" id="customColor" value="#000000" onchange="setColor(this.value)">
+    </div>
+
+    <div class="card">
+      <label class="control-label">Толщина кисти: <span id="sizeValue">8</span></label>
+      <input type="range" id="brushSize" min="1" max="80" value="8"
+        oninput="sizeValue.textContent=this.value">
+
+      <label class="control-label">Прозрачность: <span id="opacityValue">100</span>%</label>
+      <input type="range" id="brushOpacity" min="1" max="100" value="100"
+        oninput="opacityValue.textContent=this.value">
+    </div>
+
+    <div id="drawingArea">
+      <canvas id="paintCanvas"></canvas>
+    </div>
+
+    <div class="drawing-actions">
+      <button class="action primary" onclick="saveToGallery()">Сохранить в галерею</button>
+      <button class="action" onclick="showList()">Вернуться к холстам</button>
+      <button class="action" onclick="undo()">Отменить действие</button>
+    </div>
+  </div>
+</section>
+
+<!-- МЕНЮ -->
 <div class="nav">
-  <button class="active" onclick="openPage('home', this)">Главная</button>
-  <button onclick="openPage('channels', this)">Каналы</button>
-  <button onclick="openPage('rating', this)">Рейтинг</button>
+  <button class="active" onclick="openPage('home',this)">Главная</button>
+  <button onclick="openPage('profile',this)">Профиль</button>
+  <button onclick="openPage('drawing',this)">Рисование</button>
+  <button onclick="openPage('channels',this)">Каналы</button>
+  <button onclick="openPage('rating',this)">Рейтинг</button>
 </div>
 
 <script>
-function changeText(value) {
-  document.getElementById('heading').textContent =
-    value || 'pupuntik loh';
+// ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
+
+function openPage(id, button) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  if (button) button.classList.add('active');
+
+  if (id === 'drawing') showList();
 }
 
-function openPage(page, button) {
-  document.getElementById('home').style.display =
-    page === 'home' ? 'flex' : 'none';
+// НАДПИСИ
 
-  document.getElementById('channels').classList.toggle(
-    'active', page === 'channels'
-  );
-
-  document.getElementById('rating').classList.toggle(
-    'active', page === 'rating'
-  );
-
-  document.querySelectorAll('.nav button').forEach(b =>
-    b.classList.remove('active')
-  );
-
-  button.classList.add('active');
+function updateText() {
+  document.getElementById('textPreview').textContent =
+    document.getElementById('textInput').value || 'pupuntik loh';
 }
+
+// ПРОФИЛЬ
+
+let profile = {
+  nick: 'Пупун',
+  description: '',
+  avatar: '',
+  banner: ''
+};
+
+try {
+  profile = {...profile, ...JSON.parse(localStorage.getItem('pupProfile') || '{}')};
+} catch(e) {}
+
+function drawProfile() {
+  document.getElementById('profileName').textContent = profile.nick;
+  document.getElementById('profileDescription').textContent =
+    profile.description || 'Пока нет описания';
+
+  document.getElementById('nickInput').value = profile.nick;
+  document.getElementById('descriptionInput').value = profile.description;
+
+  document.getElementById('avatar').src =
+    profile.avatar || 'data:image/svg+xml,' +
+    encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100%" height="100%" fill="#555"/><text x="50%" y="57%" text-anchor="middle" font-size="38" fill="white">?</text></svg>');
+
+  document.getElementById('banner').style.backgroundImage =
+    profile.banner ? `url("${profile.banner}")` : 'linear-gradient(135deg,#5143a3,#242424)';
+}
+
+function toggleEdit() {
+  document.getElementById('profileEdit').classList.toggle('open');
+}
+
+function readImage(file, callback) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => callback(reader.result);
+  reader.readAsDataURL(file);
+}
+
+document.getElementById('avatarFile').onchange = function() {
+  readImage(this.files[0], data => {
+    profile.avatar = data;
+    drawProfile();
+  });
+};
+
+document.getElementById('bannerFile').onchange = function() {
+  readImage(this.files[0], data => {
+    profile.banner = data;
+    drawProfile();
+  });
+};
+
+function saveProfile() {
+  profile.nick = document.getElementById('nickInput').value.trim() || 'Пупун';
+  profile.description = document.getElementById('descriptionInput').value;
+
+  try {
+    localStorage.setItem('pupProfile', JSON.stringify(profile));
+    drawProfile();
+    document.getElementById('profileEdit').classList.remove('open');
+    alert('Профиль сохранён!');
+  } catch(e) {
+    alert('Не удалось сохранить. Возможно, изображение слишком большое.');
+  }
+}
+
+drawProfile();
+
+// ХОЛСТЫ
+
+let canvases = [];
+let currentCanvas = null;
+let color = '#000000';
+let drawing = false;
+let lastX = 0;
+let lastY = 0;
+let undoStack = [];
+
+try {
+  canvases = JSON.parse(localStorage.getItem('pupCanvases') || '[]');
+} catch(e) { canvases = []; }
+
+function saveCanvases() {
+  try {
+    localStorage.setItem('pupCanvases', JSON.stringify(canvases));
+    return true;
+  } catch(e) {
+    alert('Не хватает памяти браузера для сохранения. Попробуй холст поменьше.');
+    return false;
+  }
+}
+
+function showList() {
+  document.getElementById('canvasList').classList.remove('hidden');
+  document.getElementById('createPanel').classList.add('hidden');
+  document.getElementById('editor').classList.add('hidden');
+  renderCanvases();
+}
+
+function showCreate() {
+  document.getElementById('canvasList').classList.add('hidden');
+  document.getElementById('createPanel').classList.remove('hidden');
+  document.getElementById('editor').classList.add('hidden');
+}
+
+function createCanvas() {
+  const name = document.getElementById('newCanvasName').value.trim() || 'Мой рисунок';
+  const width = Math.max(100, Math.min(2000, Number(document.getElementById('newCanvasWidth').value) || 800));
+  const height = Math.max(100, Math.min(2000, Number(document.getElementById('newCanvasHeight').value) || 800));
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'white';
+  ctx.fillRect(0, 0, width, height);
+
+  const item = {
+    id: Date.now(),
+    name,
+    width,
+    height,
+    image: canvas.toDataURL('image/png')
+  };
+
+  canvases.push(item);
+  if (saveCanvases()) openCanvas(item.id);
+}
+
+function renderCanvases() {
+  const container = document.getElementById('canvasItems');
+  container.innerHTML = '';
+
+  if (!canvases.length) {
+    container.innerHTML = '<p class="small-note">Пока холстов нет. Нажми «Создать холст».</p>';
+    return;
+  }
+
+  canvases.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'canvas-card';
+
+    const title = document.createElement('span');
+    title.textContent = item.name + ' (' + item.width + '×' + item.height + ')';
+
+    const open = document.createElement('button');
+    open.textContent = 'Открыть';
+    open.onclick = () => openCanvas(item.id);
+
+    const remove = document.createElement('button');
+    remove.textContent = 'Удалить';
+    remove.onclick = () => {
+      if (confirm('Удалить этот холст?')) {
+        canvases = canvases.filter(c => c.id !== item.id);
+        saveCanvases();
+        renderCanvases();
+      }
+    };
+
+    card.append(title, open, remove);
+    container.appendChild(card);
+  });
+}
+
+function openCanvas(id) {
+  currentCanvas = canvases.find(c => c.id === id);
+  if (!currentCanvas) return;
+
+  document.getElementById('canvasList').classList.add('hidden');
+  document.getElementById('createPanel').classList.add('hidden');
+  document.getElementById('editor').classList.remove('hidden');
+
+  document.getElementById('editorTitle').textContent = currentCanvas.name;
+
+  const canvas = document.getElementById('paintCanvas');
+  canvas.width = currentCanvas.width;
+  canvas.height = currentCanvas.height;
+
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+
+  img.onload = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+    canvas.style.display = 'block';
+    undoStack = [];
+  };
+
+  img.src = currentCanvas.image;
+}
+
+function setColor(value) {
+  color = value;
+}
+
+// РИСОВАНИЕ ПАЛЬЦЕМ И МЫШКОЙ
+
+const canvas = document.getElementById('paintCanvas');
+const ctx = canvas.getContext('2d');
+
+function position(e) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * canvas.width / rect.width,
+    y: (e.clientY - rect.top) * canvas.height / rect.height
+  };
+}
+
+function saveUndo() {
+  if (undoStack.length >= 15) undoStack.shift();
+  undoStack.push(canvas.toDataURL('image/png'));
+}
+
+canvas.addEventListener('pointerdown', e => {
+  if (!currentCanvas) return;
+  e.preventDefault();
+  saveUndo();
+  drawing = true;
+  canvas.setPointerCapture(e.pointerId);
+
+  const p = position(e);
+  lastX = p.x;
+  lastY = p.y;
+
+  ctx.beginPath();
+  ctx.arc(lastX, lastY, Number(document.getElementById('brushSize').value) / 2, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.globalAlpha = Number(document.getElementById('brushOpacity').value) / 100;
+  ctx.fill();
+  ctx.globalAlpha = 1;
+});
+
+canvas.addEventListener('pointermove', e => {
+  if (!drawing) return;
+  e.preventDefault();
+
+  const p = position(e);
+  ctx.beginPath();
+  ctx.moveTo(lastX, lastY);
+  ctx.lineTo(p.x, p.y);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = Number(document.getElementById('brushSize').value);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.globalAlpha = Number(document.getElementById('brushOpacity').value) / 100;
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  lastX = p.x;
+  lastY = p.y;
+});
+
+function finishDrawing() {
+  if (!drawing) return;
+  drawing = false;
+  currentCanvas.image = canvas.toDataURL('image/png');
+  saveCanvases();
+}
+
+canvas.addEventListener('pointerup', finishDrawing);
+canvas.addEventListener('pointercancel', finishDrawing);
+canvas.addEventListener('lostpointercapture', finishDrawing);
+
+function undo() {
+  if (!undoStack.length) return;
+
+  const img = new Image();
+  img.onload = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+    currentCanvas.image = canvas.toDataURL('image/png');
+    saveCanvases();
+  };
+  img.src = undoStack.pop();
+}
+
+// СОХРАНЕНИЕ В ГАЛЕРЕЮ
+
+function saveToGallery() {
+  if (!currentCanvas) return;
+
+  canvas.toBlob(blob => {
+    if (!blob) {
+      alert('Не удалось сохранить рисунок.');
+      return;
+    }
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = currentCanvas.name + '.png';
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }, 'image/png');
+}
+
+renderCanvases();
 </script>
 
 </body>
